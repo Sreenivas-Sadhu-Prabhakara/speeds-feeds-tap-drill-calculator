@@ -1,0 +1,6 @@
+{
+  "name": "speeds-feeds-tap-drill-calculator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

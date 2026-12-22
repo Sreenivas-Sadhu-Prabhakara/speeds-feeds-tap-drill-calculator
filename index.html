@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Speeds, feeds and tap drill calculator · Open MSME</title>
+  <meta name="description" content="Choose the material and the tool to get a starting surface speed, RPM and feed, the right tap drill with its thread limits, and SFM to RPM conversions. Works offline, and every figure names its source.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Speeds, feeds and tap drill calculator · Open MSME">
+  <meta property="og:description" content="Starting speeds, feeds and tap drills for turning, drilling and end milling, each with its source.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">speeds and feeds</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Manufacturing · India &amp; Philippines</div>
+        <h1>Speeds, feeds and tap drills</h1>
+        <p class="lede">Starting values for turning, drilling and end milling. Try them on scrap, listen to the cut, then adjust. The figure on your tool's own box comes first.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-cut" data-tab="cut" aria-selected="true" aria-controls="panel-cut">Speeds and feeds</button>
+        <button type="button" role="tab" id="tab-tap" data-tab="tap" aria-selected="false" aria-controls="panel-tap">Tap drill</button>
+        <button type="button" role="tab" id="tab-conv" data-tab="conv" aria-selected="false" aria-controls="panel-conv">RPM and SFM</button>
+        <button type="button" role="tab" id="tab-src" data-tab="src" aria-selected="false" aria-controls="panel-src">Sources and limits</button>
+      </div>
+
+      <section class="panel" id="panel-cut" role="tabpanel" aria-labelledby="tab-cut">
+        <div class="cols calc">
+          <section class="card"><form id="cut-form" autocomplete="off">
+            <h2>The job</h2>
+            <div class="field">
+              <label for="op">Operation</label>
+              <select id="op">
+                <option value="">Choose</option>
+                <option value="turn">Turning (lathe)</option>
+                <option value="drill">Drilling</option>
+                <option value="mill">End milling</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="material">Work material</label>
+              <select id="material"><option value="">Choose</option></select>
+            </div>
+            <div class="field" id="f-hardness">
+              <label for="hardness">Hardness of the stock</label>
+              <select id="hardness">
+                <option value="">Choose</option>
+                <option value="soft">Up to 28 HRC (271 HB): annealed, normal bar</option>
+                <option value="mid">29 to 37 HRC (279 to 344 HB): pre-hardened</option>
+                <option value="hard">38 to 45 HRC (353 to 421 HB)</option>
+                <option value="over45">Over 45 HRC</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tool">Tool is made of</label>
+              <select id="tool"><option value="">Choose the operation first</option></select>
+            </div>
+            <div class="field" id="f-cut">
+              <label for="cut">Cut</label>
+              <select id="cut"><option value="">Choose</option></select>
+            </div>
+            <div class="field">
+              <label for="dia" id="dia-label">Tool diameter</label>
+              <div class="unit">
+                <input type="text" id="dia" inputmode="decimal" placeholder="e.g. 10">
+                <select id="dia-unit" aria-label="Diameter unit"><option value="mm">mm</option><option value="in">inch</option></select>
+              </div>
+              <span class="hint" id="dia-echo"></span>
+            </div>
+            <div class="field" id="f-flutes">
+              <label for="flutes">Flutes (teeth)</label>
+              <input type="text" id="flutes" inputmode="numeric" placeholder="e.g. 4">
+            </div>
+            <div class="field">
+              <label for="spindle">Your machine's speeds, RPM <span class="hint">optional</span></label>
+              <input type="text" id="spindle" placeholder="top speed, or gears: 45, 71, 112">
+              <span class="hint">One number is the top speed. A list is the gear speeds. Kept in this browser for next time.</span>
+            </div>
+            <details class="own">
+              <summary>Use the figures from my tool's box or catalogue</summary>
+              <div class="field">
+                <label for="own-speed">Surface speed</label>
+                <div class="unit">
+                  <input type="text" id="own-speed" inputmode="decimal" placeholder="Vc">
+                  <select id="own-speed-unit" aria-label="Surface speed unit"><option value="mpm">m/min</option><option value="sfm">SFM</option></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="own-feed" id="own-feed-label">Feed</label>
+                <div class="unit">
+                  <input type="text" id="own-feed" inputmode="decimal" placeholder="f">
+                  <select id="own-feed-unit" aria-label="Feed unit"><option value="mm">mm</option><option value="in">inch</option></select>
+                </div>
+              </div>
+            </details>
+          </form></section>
+
+          <section class="card sticky" aria-label="Result">
+            <h2>Set the machine to</h2>
+            <div id="cut-out" aria-live="polite"></div>
+            <div class="btnrow">
+              <button class="btn ghost" type="button" data-print>Print / save PDF</button>
+              <button class="btn ghost" type="button" id="cut-clear">Clear the job</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-tap" role="tabpanel" aria-labelledby="tab-tap" hidden>
+        <div class="cols calc">
+          <section class="card"><form id="tap-form" autocomplete="off">
+            <h2>The thread</h2>
+            <div class="field">
+              <label for="series">Thread series</label>
+              <select id="series">
+                <option value="">Choose</option>
+                <option value="mc">Metric coarse (M)</option>
+                <option value="mf">Metric fine (M)</option>
+                <option value="unc">UNC</option>
+                <option value="unf">UNF</option>
+                <option value="custom">Other 60 degree thread</option>
+              </select>
+              <span class="hint">BSP, BSPT and BSW are 55 degree threads and NPT is tapered. This tool does not cover them.</span>
+            </div>
+            <div class="field" id="f-size">
+              <label for="size">Size</label>
+              <select id="size"><option value="">Choose the series first</option></select>
+            </div>
+            <div id="f-custom" hidden>
+              <div class="field">
+                <label for="cd">Thread outside diameter</label>
+                <div class="unit">
+                  <input type="text" id="cd" inputmode="decimal" placeholder="e.g. 9">
+                  <select id="cd-unit" aria-label="Thread diameter unit"><option value="mm">mm</option><option value="in">inch</option></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cp">Pitch</label>
+                <div class="unit">
+                  <input type="text" id="cp" inputmode="decimal" placeholder="e.g. 1.25">
+                  <select id="cp-unit" aria-label="Pitch unit"><option value="mm">mm</option><option value="tpi">TPI</option></select>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tap">Kind of tap</label>
+              <select id="tap">
+                <option value="">Choose</option>
+                <option value="cut">Cutting tap (has flutes, makes chips)</option>
+                <option value="form">Form or roll tap (no flutes, no chips)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set">Drills you have</label>
+              <select id="set">
+                <option value="">Choose</option>
+                <option value="metric">Metric</option>
+                <option value="inch">Inch: number, letter and fraction</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="own-drill">Check a drill in your hand <span class="hint">optional</span></label>
+              <div class="unit">
+                <input type="text" id="own-drill" inputmode="decimal" placeholder="its size">
+                <select id="own-drill-unit" aria-label="Drill size unit"><option value="mm">mm</option><option value="in">inch</option></select>
+              </div>
+              <span class="hint">For inch, type a decimal or a fraction such as 27/64.</span>
+            </div>
+          </form></section>
+
+          <section class="card sticky" aria-label="Tap drill result">
+            <h2>Tap drill</h2>
+            <div id="tap-out" aria-live="polite"></div>
+            <div class="btnrow"><button class="btn ghost" type="button" data-print>Print / save PDF</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-conv" role="tabpanel" aria-labelledby="tab-conv" hidden>
+        <div class="cols calc">
+          <section class="card"><form id="conv-form" autocomplete="off">
+            <h2>Convert</h2>
+            <div class="field">
+              <label for="conv-from">I know the</label>
+              <select id="conv-from">
+                <option value="sfm">Surface speed in SFM (ft/min)</option>
+                <option value="mpm">Surface speed in m/min</option>
+                <option value="rpm">Spindle speed in RPM</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="conv-val" id="conv-val-label">Surface speed, SFM</label>
+              <input type="text" id="conv-val" inputmode="decimal" placeholder="e.g. 100">
+            </div>
+            <div class="field">
+              <label for="conv-dia">Diameter of the tool, or of the work on a lathe</label>
+              <div class="unit">
+                <input type="text" id="conv-dia" inputmode="decimal" placeholder="e.g. 12.7">
+                <select id="conv-dia-unit" aria-label="Diameter unit"><option value="mm">mm</option><option value="in">inch</option></select>
+              </div>
+            </div>
+          </form></section>
+          <section class="card sticky" aria-label="Conversion result">
+            <h2>Result</h2>
+            <div id="conv-out" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-src" role="tabpanel" aria-labelledby="tab-src" hidden>
+        <div class="prose">
+          <h2>What these figures are</h2>
+          <p>They are published starting values, not the best values for your job. Your machine, tool wear, overhang, coolant and clamping all change them. Where a source gives a range, this tool starts at the slow end.</p>
+          <p>The <strong>high-speed steel</strong> figures come from a 1996 US Army machinist's manual, which is public. The <strong>solid carbide</strong> figures come from one tool maker's sheets for small cutters: end mills up to 12.7 mm and drills up to 6.35 mm. The <strong>carbide insert</strong> speeds come from one shop-supply page and apply only to a light finishing cut. Other makers' tools will differ. If the box gives a figure, type it in and it is used instead.</p>
+
+          <h2>Where the sources disagree or look wrong</h2>
+          <ul>
+            <li><strong>Turning feed in stainless.</strong> The manual prints a coarser feed for finishing than for roughing. This tool gives no turning feed for stainless with high-speed steel.</li>
+            <li><strong>Drilling copper.</strong> The manual says 200 to 300 SFM in one table and 60 to 70 in another. The lower is used.</li>
+            <li><strong>Small end mills in high-speed steel.</strong> The manual gives one chip load range for every cutter size. Below 12.7 mm this tool holds the chip load down to the carbide sheet's figure for that diameter. That rule is this tool's own.</li>
+            <li><strong>Tap drill for 9/16-18 and 5/8-18 UNF.</strong> The manual's 33/64 and 37/64 drills are slightly over its own class 2B limits, so they are marked too large.</li>
+            <li><strong>RPM shortcuts.</strong> Charts often use 4 × SFM ÷ diameter, which reads about 5% high. This tool uses the exact value, 12 × SFM ÷ (π × diameter), and rounds down.</li>
+          </ul>
+
+          <h2>Tap drills</h2>
+          <p>The target size is the outside diameter minus the pitch. The drill named is the wall-chart size where it fits, or the nearest drill to the target, and always one inside the thread's hole limits (class 6H metric, class 2B inch). Thread percentage uses the usual shop basis: (outside diameter − drill) ÷ (1.299 × pitch). On that basis the usual chart drill gives about 65 to 80%.</p>
+          <p>The limits are for the finished hole. A drill often cuts a little large, so measure a test hole. The metric drill list is this tool's own list of common sizes, so check your drawer.</p>
+
+          <h2>What it does not do</h2>
+          <p>No face mills, reamers, boring bars, threading or tapping speeds, no form-tap hole sizes, no 55 degree or taper threads, no cutting power, and no adjustment for coolant, coating, reach or thin radial cuts.</p>
+
+          <h2>A worked example</h2>
+          <p>This is a made-up job. A 10 mm high-speed steel drill in soft mild steel: the table's slow end is 80 SFM, which is 80 × 0.3048 = 24.4 m/min. RPM = 24.384 × 1000 ÷ (3.1416 × 10) = 776. The feed table gives 0.16 mm per rev at this size, so the feed rate is 0.16 × 776 = 124 mm/min.</p>
+
+          <h2>Sources</h2>
+          <ul id="source-list"></ul>
+          <p>EN grades are matched to AISI groups by composition: EN8 (0.35 to 0.45% carbon), EN9 (0.50 to 0.60% carbon), EN19 (chromium-molybdenum) and EN24 (nickel-chromium-molybdenum), from West Yorkshire Steel's grade pages. Check the mill certificate.</p>
+          <p>Related tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/machining-quote-calculator/">Machining Quote Calculator</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/machine-hour-rate-shop-overhead-costing/">Machine Hour-Rate Calculator</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/calc.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

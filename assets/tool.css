@@ -1,0 +1,31 @@
+/* Layout for this tool only. The shared look is in style.css. */
+.tabs { display:flex; gap:6px; flex-wrap:wrap; padding:18px 0 0; }
+.tabs button { font:inherit; font-size:.85rem; cursor:pointer; padding:10px 13px; border-radius:8px 8px 0 0; border:1px solid var(--line-2); border-bottom:none; background:var(--surface-2); color:var(--ink-2); }
+.tabs button[aria-selected=true] { background:var(--surface); color:var(--ink); font-weight:600; box-shadow:inset 0 3px 0 var(--tool); }
+.panel[hidden], .field[hidden], .row2[hidden], [hidden] { display:none; }
+.hero { padding:30px 0 20px; }
+/* style.css removes the native arrow; without one a list looks like a text box */
+select { padding-right:32px; background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%); background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat; text-overflow:ellipsis; }
+.unit { display:grid; grid-template-columns:1fr 7.2rem; gap:8px; }
+.field > .hint { display:block; margin-top:4px; }
+fieldset { border:0; padding:0; margin:0 0 14px; min-width:0; }
+legend { font-size:.85rem; font-weight:600; color:var(--ink-2); padding:0; margin-bottom:5px; }
+details.own { border-top:1px solid var(--line); padding-top:12px; }
+details.own summary { cursor:pointer; font-weight:600; font-size:.9rem; margin-bottom:10px; }
+.big { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.big > :only-child { grid-column:1 / -1; }
+.big .v { overflow-wrap:anywhere; }
+.breakdown td { vertical-align:top; }
+.src { font-size:.82rem; color:var(--ink-2); }
+.todo { margin:0; padding-left:20px; color:var(--ink-2); }
+.warn { font-size:.9rem; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:8px; padding:10px 13px; margin:12px 0; }
+.warn.stop { border-left-color:var(--bad); }
+.notes { padding-left:18px; margin:12px 0 0; font-size:.86rem; color:var(--ink-2); }
+.notes li { margin:5px 0; }
+.scroll { overflow-x:auto; }
+.breakdown tr.pick td { font-weight:700; background:color-mix(in srgb,var(--tool) 10%,var(--surface)); }
+.in { color:var(--ok); } .out { color:var(--bad); } tr.pick td.in { color:var(--ink); }
+.job { font-size:.88rem; color:var(--ink-2); margin:0 0 12px; }
+@media print { .tabs, .hero, details.own:not([open]) { display:none; } .cols.calc { grid-template-columns:1fr; } .sticky { position:static; } }
+/* Print dark text on white even when the page is in the dark theme. */
+@media print { :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg:#fff; --surface:#fff; --surface-2:#f0efea; --ink:#17161a; --ink-2:#45434d; --ink-3:#6c6a76; --line:#e2e0d8; --line-2:#d3d1c7; --tool-text:#0b5566; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; } }
