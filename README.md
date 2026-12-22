@@ -47,6 +47,7 @@ them live in `assets/data.js`.
 | Metric coarse chart drills | [Newman Tools](https://www.newmantools.com/tapdrill.htm) | undated page |
 | Metric coarse series | [Wikipedia, ISO metric screw thread](https://en.wikipedia.org/wiki/ISO_metric_screw_thread) | undated page |
 | Number and letter drill sizes | [Wikipedia, Drill bit sizes](https://en.wikipedia.org/wiki/Drill_bit_sizes) | undated page |
+| EN24T hardness, 248 to 302 HB, and its AISI 4340 match | [West Yorkshire Steel, EN24](https://www.westyorkssteel.com/blog/en24-steel-information-strength-in-steel-for-over-100-years/) | undated page |
 | EN8, EN9, EN19, EN24 composition | [West Yorkshire Steel](https://www.westyorkssteel.com/carbon-steel/en8/) grade pages | undated pages |
 
 Formulas: RPM = m/min × 1000 ÷ (π × mm), rounded down. Feed rate = feed per tooth × teeth × RPM, or feed per
@@ -59,13 +60,17 @@ rev × RPM. 1 ft = 0.3048 m and 1 in = 25.4 mm exactly.
   the chip load to the carbide sheet's value at that diameter. If there is no such value, it gives no feed.
 - "Steel, hard" is used for milling medium-carbon and alloy steel, and the "alloy steel" chip load column for
   all plain steels. Both are the slower choice.
+- Alloy steel of 29 to 37 HRC gets a high-speed steel drill speed (Table 4-2) but no feed, because Table 4-4 has no
+  column for hardened steel.
+- The manual gives no width or depth of cut for high-speed steel end mills, so the tool gives none either.
+- Your own speed and feed are cleared when you change the operation, material, hardness or tool.
 - For steel up to 28 HRC it uses the carbide maker's 29 to 37 HRC column, which is the softest the sheet has.
 - The metric drill list is a list of common sizes, not a standard's.
 - The table errors and conflicts it found, and what it does about each, are on the "Sources and limits" tab.
 
 ## Install and run
 
-There is nothing to install. Open `index.html`, or serve the folder:
+There is nothing to install. To use it with no internet connection, download the folder and open `index.html`. Or serve it:
 
 ```sh
 python3 -m http.server 8137

@@ -238,7 +238,7 @@
   $("set").value = store("omsme-cut-drills") || "";
 
   $("cut-form").addEventListener("input", function (e) {
-    if (e.target.id === "material") $("hardness").value = ""; // never carry one bar's hardness over to another
+    C.staleFields(e.target.id).forEach(function (id) { $(id).value = ""; });
     shapeForm(); drawCut();
     if (e.target.id === "spindle") store("omsme-cut-spindle", $("spindle").value);
   });

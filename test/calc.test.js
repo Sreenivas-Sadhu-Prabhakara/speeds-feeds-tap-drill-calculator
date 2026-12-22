@@ -293,3 +293,31 @@ test("a table row that contradicts itself is withheld, with the reason", () => {
   assert.ok(r.speed && r.rpm); assert.equal(r.feed, null); assert.equal(r.feedPerMin, null);
   assert.match(r.feedWhy, /misprint/);
 });
+
+/* ---- found in review ---- */
+
+test("a drill feed for soft steel is not given for steel over 28 HRC", () => {
+  const r = rec({ material: "alloy", hardness: "mid", dia: 8.5 });
+  assert.equal(r.rpm, 228); // 20 SFM = 6.096 m/min; 6096 / (3.14159 x 8.5) = 228.3
+  assert.equal(r.feed, null); assert.equal(r.feedPerMin, null);
+  assert.match(r.feedWhy, /over 28 HRC/);
+  assert.ok(rec({ material: "alloy", dia: 8.5 }).feed);
+});
+
+test("an RPM with no machine speed entered says it has not been checked", () => {
+  // 20 mm aluminium with an insert: 859.5 m/min -> 13679 RPM, far above most lathes
+  const job = { op: "turn", material: "al", tool: "insert", cut: "finish", dia: 20 };
+  assert.equal(rec(job).rpm, 13679);
+  assert.match(rec(job).warnings.join(), /not been checked.*chuck/);
+  assert.doesNotMatch(rec({ ...job, spindle: "2500" }).warnings.join(), /not been checked/);
+});
+
+test("a box figure or a hardness never carries over to another tool or material", () => {
+  for (const id of ["op", "material", "tool", "hardness"]) assert.ok(["own-speed", "own-feed"].every((f) => C.staleFields(id).includes(f)), id);
+  assert.ok(C.staleFields("material").includes("hardness"));
+  for (const id of ["dia", "flutes", "spindle", "own-speed", "own-feed", "cut"]) assert.deepEqual(C.staleFields(id), [], id);
+});
+
+test("a high-speed steel end mill result says no depth of cut is given", () => {
+  assert.match(rec({ op: "mill", dia: 6 }).notes.join(), /no width or depth/);
+});

@@ -143,9 +143,9 @@
           : "Use less feed on long, thin work.");
       } else out.feedWhy = h.turnFeedWhy || out.speedWhy;
     } else if (job.op === "drill") {
-      var df = h.drillFeed ? interpolate(D.HSS_DRILL_FEED.map(first), D.HSS_DRILL_FEED.map(second), inch) : null;
+      var df = h.drillFeed && hard === "soft" ? interpolate(D.HSS_DRILL_FEED.map(first), D.HSS_DRILL_FEED.map(second), inch) : null;
       if (df !== null) out.feed = { start: df, lo: df, hi: df, src: "army", row: "Table 4-4, feed by drill diameter" };
-      else out.feedWhy = !h.drill ? out.speedWhy : h.drillFeed ? "A " + trim(job.dia, 3) + " mm drill " + OUTSIDE + ", which run from 1.59 to 50.8 mm." : "The feed table has no column for " + m.name.toLowerCase() + ".";
+      else out.feedWhy = !h.drill ? out.speedWhy : hard !== "soft" ? "The feed table has no column for steel over 28 HRC, and hard steel needs a lighter feed than soft." : h.drillFeed ? "A " + trim(job.dia, 3) + " mm drill " + OUTSIDE + ", which run from 1.59 to 50.8 mm." : "The feed table has no column for " + m.name.toLowerCase() + ".";
     } else if (h.chip) {
       /* The manual gives one range for every cutter diameter. Its low end is still too much for a small cutter,
          so it is never allowed above what the carbide sheet gives at this diameter. */
@@ -162,6 +162,7 @@
           row: h.chip[2] + (s < lo ? ", cut down to the solid carbide sheet's chip load for this diameter" : ", low end") };
       }
     } else out.feedWhy = !h.rough ? out.speedWhy : "The chip load table has no column for this material with high-speed steel.";
+    if (job.op === "mill" && out.speed) out.notes.push("The manual gives no width or depth of cut with these figures, and warns against deep cuts with a small end mill. Start with a light cut.");
     if (out.speed) out.notes.push("These are 1996 figures for plain " + (job.tool === "brazed" ? "carbide-tipped bits. For a clamped insert, choose carbide insert or use the figure on its box." : "high-speed steel. For coated or cobalt tools, use the maker's figure."));
     return out;
 
@@ -235,10 +236,18 @@
     if (!(rpm > 0)) { warnings.push("No RPM given: this works out below 0.1 RPM. Check the diameter and its unit."); return out; }
     out.rpm = rpm;
     out.actualSpeed = speedAt(rpm, job.dia);
+    if (spindle.top === null && !spindle.gears) warnings.push("This RPM has not been checked against your machine. Enter its top speed in the form." + (job.op === "turn" ? " Never run a lathe above the speed marked on its chuck." : ""));
     if (out.limited && rpm < want * 0.95) warnings.push("This speed needs " + trim(floorRpm(want), 1) + " RPM, which your machine does not have. The feed rate here is worked out for " + trim(rpm, 1) + " RPM, so do not copy a feed rate from a chart.");
     if (feed) out.feedPerMin = feed.start * (job.op === "mill" ? job.flutes : 1) * rpm;
     if (job.op === "turn") out.notes.push("The RPM is for this diameter only. As the cut moves to a smaller diameter, the surface speed drops.");
     return out;
+  }
+
+  /* Form fields that belong to the old choice. A box figure is for one tool in one material, so it must not
+     carry over to the next job, and one bar's hardness says nothing about another's. */
+  function staleFields(changed) {
+    var own = ["own-speed", "own-feed"];
+    return changed === "material" ? ["hardness"].concat(own) : ["op", "tool", "hardness"].indexOf(changed) >= 0 ? own : [];
   }
 
   /* ---------- tap drills ---------- */
@@ -341,7 +350,7 @@
 
   var api = { MM_PER_IN: MM_PER_IN, parseNum: parseNum, parseSpindle: parseSpindle, sfmToMpm: sfmToMpm, mpmToSfm: mpmToSfm,
     rpmFor: rpmFor, speedAt: speedAt, floorRpm: floorRpm, interpolate: interpolate, material: material, lookup: lookup,
-    recommend: recommend, threads: threads, customThread: customThread, threadPercent: threadPercent, drillList: drillList, tapDrill: tapDrill };
+    recommend: recommend, staleFields: staleFields, threads: threads, customThread: customThread, threadPercent: threadPercent, drillList: drillList, tapDrill: tapDrill };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CutCalc = api;
 })(typeof window !== "undefined" ? window : this);
